@@ -1,7 +1,21 @@
+
 const express = require("express");
 const cors = require("cors");
 
 const healthRoutes = require("./routes/health.routes");
+const servicesRoutes = require("./routes/services.routes");
+const availabilityRoutes = require("./routes/availability.routes");
+const bookingsRoutes = require("./routes/bookings.routes");
+
+// ================================
+// Database Initialization
+// ================================
+
+require("./database/init");
+
+// ================================
+// Initialize Express
+// ================================
 
 const app = express();
 
@@ -20,6 +34,9 @@ app.use(express.json());
 // ================================
 
 app.use("/api/health", healthRoutes);
+app.use("/api/services", servicesRoutes);
+app.use("/api/availability", availabilityRoutes);
+app.use("/api/bookings", bookingsRoutes);
 
 // ================================
 // Root Endpoint
