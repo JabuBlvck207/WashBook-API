@@ -1,3 +1,4 @@
+
 require("dotenv").config();
 
 // Import application
@@ -7,10 +8,10 @@ const app = require("./app");
 const PORT = process.env.PORT || 3000;
 
 // Start server
-app.listen(PORT, () => {
-    console.log(`====================================`);
-    console.log(`WashBook API is running`);
-    console.log(`Server: http://localhost:${PORT}`);
-    console.log(`Health: http://localhost:${PORT}/api/health`);
-    console.log(`====================================`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log("====================================");
+    console.log("WashBook API is running");
+    console.log(`Server listening on port ${PORT}`);
+    console.log("Health endpoint: /api/health");
+    console.log("====================================");
 });
