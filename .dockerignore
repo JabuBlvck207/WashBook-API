@@ -1,0 +1,9 @@
+
+node_modules/
+.git/
+.github/
+.env
+coverage/
+tests/
+*.log
+src/database/*.db

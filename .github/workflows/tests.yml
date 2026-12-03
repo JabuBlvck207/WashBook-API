@@ -9,7 +9,7 @@ on:
 
 jobs:
   test:
-    name: Run Automated Tests
+    name: Run Tests and Build Docker Image
     runs-on: ubuntu-latest
 
     steps:
@@ -27,3 +27,6 @@ jobs:
 
       - name: Run automated tests
         run: npm test
+
+      - name: Build Docker image
+        run: docker build -t washbook-api:latest .
